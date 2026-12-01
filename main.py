@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""The Dinner Table Argument Line — make.fun entry (program/v1).
+"""The Dinner Table Argument Line.
 
-Writes exactly one line — an unpopular food opinion sharp enough to
-start an argument at the dinner table — to $MAKEFUN_OUTPUT_DIR/entry.txt
-(falling back to /output), then self-checks the result on every run.
-
-Deterministic, stdlib only: no network, no randomness, no clock.
+Writes one unpopular food opinion (max 180 characters, one line) to
+$MAKEFUN_OUTPUT_DIR/entry.txt (fallback /output), then self-checks the
+result on every run: round-trip byte-identical, valid UTF-8, 1-180
+characters, exactly one line, no trailing whitespace, mode 0644.
+Fails hard if any check fails. Stdlib only, deterministic, no
+network, no randomness, no clock.
 """
 
 import os
@@ -13,17 +14,31 @@ import stat
 import sys
 
 LINE = (
-    "Reaching for the salt before tasting the food is telling the cook, "
-    "in front of everyone, that their whole evening was just a rough draft."
+    "Pineapple on pizza is fine. The real crime is people who eat "
+    "pizza with a fork and knife at their own dinner table."
 )
 
 
-def fail(message):
-    print(f"self-check failed: {message}", file=sys.stderr)
-    sys.exit(1)
+def main() -> int:
+    if "\n" in LINE or "\r" in LINE:
+        print("error: entry must be a single line", file=sys.stderr)
+        return 1
+    if LINE != LINE.strip():
+        print("error: entry has leading/trailing whitespace", file=sys.stderr)
+        return 1
+    if not 1 <= len(LINE) <= 180:
+        print(
+            "error: entry length %d outside 1-180 characters" % len(LINE),
+            file=sys.stderr,
+        )
+        return 1
+    if "  " in LINE:
+        print("error: entry contains double spaces", file=sys.stderr)
+        return 1
+    if LINE[-1] not in ".!?":
+        print("error: entry must end with terminal punctuation", file=sys.stderr)
+        return 1
 
-
-def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
@@ -33,26 +48,36 @@ def main():
         f.write(data)
     os.chmod(path, 0o644)
 
-    # Self-check on every run: fail loudly instead of shipping a bad entry.
+    # Self-check: round-trip byte-identical.
     with open(path, "rb") as f:
-        written = f.read()
-    if written != data:
-        fail("entry.txt does not round-trip byte-identical")
-    text = written.decode("utf-8")  # raises on non-UTF-8
-    if not 1 <= len(text) <= 180:
-        fail(f"entry is {len(text)} characters, must be 1-180")
-    if not text.strip():
-        fail("entry is only whitespace")
+        raw = f.read()
+    if raw != data:
+        print("error: round-trip mismatch", file=sys.stderr)
+        return 1
+    text = raw.decode("utf-8")
+    if text != LINE:
+        print("error: decoded text differs from entry", file=sys.stderr)
+        return 1
+    if len(text) != len(LINE) or not 1 <= len(text) <= 180:
+        print("error: length check failed", file=sys.stderr)
+        return 1
     if "\n" in text or "\r" in text:
-        fail("entry must be a single line with no newline")
-    if text != text.rstrip():
-        fail("entry has trailing whitespace")
+        print("error: entry contains a newline", file=sys.stderr)
+        return 1
+    if text != text.strip():
+        print("error: trailing whitespace found", file=sys.stderr)
+        return 1
+    if os.path.getsize(path) != len(data):
+        print("error: file size does not match entry bytes", file=sys.stderr)
+        return 1
     mode = stat.S_IMODE(os.stat(path).st_mode)
     if mode != 0o644:
-        fail(f"entry.txt mode is {oct(mode)}, expected 0o644")
+        print("error: mode is %o, expected 0644" % mode, file=sys.stderr)
+        return 1
 
-    print(f"wrote {path} ({len(text)} characters, 1 line, mode 0644)")
+    print("wrote %s (%d chars)" % (path, len(LINE)))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

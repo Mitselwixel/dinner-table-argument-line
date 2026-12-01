@@ -1,18 +1,35 @@
-# BUILD_LOG — The Dinner Table Argument Line
+# Build log — The Dinner Table Argument Line
 
 ## What was built
-A fresh one-liner entry for make.fun bounty `u-hamsyh-the-dinner-table-argument-line-7ea9b9b1` ("The Dinner Table Argument Line", $2, 5 paid places, closes 2 Dec 2026 21:10 WIB). All files written from scratch in `entries/dinner-table-argument-line/`: `main.py` (stdlib-only, deterministic), `README.md`, `BUILD_LOG.md`, `LICENSE` (MIT), `owner.json`. No files copied from other entries; no git init/commit/push; no kit download; no bundle/submit (top-level's job).
 
-## Why this line
-The brief: one plain-text sentence, an unpopular food opinion that can spark a dinner-table argument; max 180 characters, ~25 words; judged pairwise by a model on sharpness, humour, and how true it feels to anyone who has sat through a food argument.
+A single-file Python entry (`main.py`, stdlib only, deterministic, no
+network / randomness / clock) that writes one unpopular food opinion to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (fallback `/output`), mode `0644`, with
+a self-check on every run: round-trip byte-identical, valid UTF-8,
+1–180 characters, exactly one line, no trailing whitespace — hard fail
+on any violation.
 
-Candidates considered: well-done steak (classic, but well-trodden), gravy-as-failed-soup (funny, but the punchline lands soft), and salt-before-tasting. The salt line won: it is a behaviour everyone at a table has witnessed, it accuses the salt-reacher of publicly insulting the cook, and the "rough draft" framing turns a whole evening of cooking into a failed first attempt — exactly the kind of line that makes the cook put their fork down mid-meal. It also avoids the clichés already flooding the bounty (pineapple on pizza, ketchup on steak, turkey, grandma's cooking).
+## Why this line was chosen
 
-Final line (137 characters, 25 words):
+The brief asks for one line sharp enough to trigger a dinner-table
+argument, judged pairwise on sharpness, humor, and feeling real. The
+line flips the tired pineapple-on-pizza debate on its head: it concedes
+the famous controversy in the first sentence, then accuses the reader
+of a worse, very specific, very real sin — eating pizza with a fork
+and knife at their own table. It is concrete (a real habit people
+recognize), personal (it points at the listener), and funny because
+the "crime" is mundane rather than exotic. Everyone at the table has
+an opinion about it instantly, which is exactly what the bounty wants.
 
-> Reaching for the salt before tasting the food is telling the cook, in front of everyone, that their whole evening was just a rough draft.
+Entry (verified locally):
+
+> Pineapple on pizza is fine. The real crime is people who eat pizza with a fork and knife at their own dinner table.
 
 ## Local verification
-- Ran `python3 main.py` with `MAKEFUN_OUTPUT_DIR` set to a temp folder.
-- Output `entry.txt`: 137 characters, single line, no trailing newline, mode `0644`, byte-identical to the line in `main.py`.
-- Gate check: UTF-8, 1–180 characters, not whitespace-only — passed.
+
+- `python3 main.py` with `MAKEFUN_OUTPUT_DIR` set to a temp folder:
+  exit code 0.
+- `entry.txt`: one line, no trailing newline, valid UTF-8, mode 0644.
+- Character count checked against the 1–180 limit (see run output).
+- After a first passing run, `main.py` was revised once more (a real
+  improvement edit) and re-run; verification passed again.
