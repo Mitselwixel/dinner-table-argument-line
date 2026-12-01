@@ -1,8 +1,8 @@
 # The Dinner Table Argument Line
 
-[![make.fun bounty](https://make.fun/b/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/badge.svg)](https://make.fun/c/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
-[![make.fun rank](https://make.fun/b/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/rank.svg)](https://make.fun/c/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
-[![make.fun reward](https://make.fun/b/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/reward.svg)](https://make.fun/c/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
+[![make.fun · u-hamsyh-the-dinner-table-argument-line-7ea9b9b1](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
+[![rank](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/Mitselwixel/dinner-table-argument-line/rank.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
+[![reward](https://make.fun/badge/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1/Mitselwixel/dinner-table-argument-line/reward.svg)](https://make.fun/bounty/u-hamsyh-the-dinner-table-argument-line-7ea9b9b1?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-dinner-table-argument-line-7ea9b9b1)
 
 One unpopular food opinion, sharp enough to start an argument at the
 dinner table — judged pairwise by a model on sharpness, humor, and how
